@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>OrganiTask | Inicio de sesión y registro</title>
+</head>
+<body class="auth-page">
+    <main class="auth-box">
+        <h1 class="marca">OrganiTask</h1>
+        <section class="auth-columnas">
+        <article class="auth-panel">
+            <h2>Registro</h2>
+            {% with mensajes = get_flashed_messages(category_filter=["registro"]) %}
+                {% if mensajes %}
+                    <ul class="errores">
+                        {% for mensaje in mensajes %}
+                            <li>{{ mensaje }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+            <form action="{{ url_for('registrar') }}" method="post">
+                <div>
+                <label for="nombre">Nombre: </label>
+                <input type="text" name="nombre" id="nombre" minlength="2" required>
+                </div>
+                <div>
+                <label for="apellido">Apellido: </label>
+                <input type="text" name="apellido" id="apellido" minlength="2" required>
+                </div>
+                <div>
+                <label for="email">Email: </label>
+                <input type="email" name="email" id="email" required>
+                </div>
+                <div>
+                <label for="password">Contraseña: </label>
+                <input type="password" name="password" id="password" minlength="8" required>
+                </div>
+                <div>
+                <label for="password2">Confirmar Contraseña: </label>
+                <input type="password" name="password2" id="password2" minlength="8" required>
+                </div>
+
+                <input type="submit" value="Registrar">
+            </form>
+        </article>
+        <article class="auth-panel">
+            <h2>Inicio de Sesión</h2>
+            {% with mensajes = get_flashed_messages(category_filter=["login"]) %}
+                {% if mensajes %}
+                    <ul class="errores">
+                        {% for mensaje in mensajes %}
+                            <li>{{ mensaje }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+            <form action="{{ url_for('login') }}" method="post">
+                <div>
+                <label for="email_login">Email: </label>
+                <input type="email" name="email" id="email_login" required>
+                </div>
+                <div>
+
+                <label for="password_login">Contraseña: </label>
+                <input type="password" name="password" id="password_login" required>
+                </div>
+
+                <input type="submit" value="Iniciar Sesión">
+            </form>
+        </article>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>OrganiTask | {{ tarea.tarea }}</title>
+</head>
+<body class="tareas-page">
+    <main class="contenedor">
+        <header class="encabezado-tareas">
+            <h1>Ver tarea</h1>
+            <nav>
+                <a href="{{ url_for('dashboard') }}">Inicio</a>
+                <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+            </nav>
+        </header>
+
+        {% with mensajes = get_flashed_messages(category_filter=["tarea_exito"]) %}
+            {% if mensajes %}
+                <ul class="mensajes-exito">
+                    {% for mensaje in mensajes %}
+                        <li>{{ mensaje }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <article class="ficha-tarea">
+            <h2>{{ tarea.tarea }}</h2>
+            <div class="fila-detalle">
+                <strong>Fecha de entrega:</strong>
+                <span>{{ tarea.fecha_entrega }}</span>
+            </div>
+            <div class="fila-detalle">
+                <strong>Descripción:</strong>
+                <span class="texto-descripcion">{{ tarea.descripcion }}</span>
+            </div>
+            {% if tarea.estado_entrega %}
+                <div class="fila-detalle estado-completado">
+                    <strong>Fecha completada:</strong>
+                    <span>{{ tarea.fecha_entregada }}</span>
+                </div>
+            {% endif %}
+        </article>
+    </main>
+</body>
+</html>
